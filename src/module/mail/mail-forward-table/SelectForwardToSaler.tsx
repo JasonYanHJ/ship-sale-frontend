@@ -100,6 +100,18 @@ function getDefaultAdditionalMessage(
     );
   }
 
+  if (email.type === "RFQ" && subject.includes("synergy denmark a/s")) {
+    messages.push(
+      "Vessel XXX PROSPERITY的船东是韩国的，付款很有问题，请和财务部沟通后处理订单",
+    );
+  }
+
+  if (email.type === "RFQ" && subject.includes("berge bulk")) {
+    messages.push(
+      "BERGE BULK 要求供应商直接联系船上，如果任何问题都请先和船上直接沟通好了在准确报价，避免报价了再要资料的情况",
+    );
+  }
+
   return messages.join("\n");
 }
 
