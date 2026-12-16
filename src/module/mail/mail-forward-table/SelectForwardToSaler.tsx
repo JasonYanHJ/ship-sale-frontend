@@ -112,6 +112,13 @@ function getDefaultAdditionalMessage(
     );
   }
 
+  if (
+    email.type === "RFQ" &&
+    subject.includes("v.ships ship management (india) pvt ltd")
+  ) {
+    messages.push("SAP里是预付，请销售填报VSHIP系统时也选择预付，谢谢~");
+  }
+
   return messages.join("\n");
 }
 
